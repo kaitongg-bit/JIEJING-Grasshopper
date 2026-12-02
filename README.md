@@ -7,13 +7,17 @@ and optional image-driven fields. A user can begin with a window size and a phot
 then export 1:1 DXF, SVG, and PDF geometry for laser-cutting workflows—without AI image
 generation or a local machine-learning model.
 
-| Input image | Material preview |
-|---|---|
-| ![Cat input](docs/images/cat3-input.png) | ![Cat-controlled lattice preview](docs/images/cat3-material-preview.png) |
+## One photo, three image strengths
+
+| Input image | 0.00 · No image effect | 0.55 · Soft reveal | 1.00 · Strong reveal |
+|---|---|---|---|
+| <img src="docs/images/cat3-input.png" width="185" alt="Original cat photo"> | <img src="docs/images/cat3-strength-off.png" width="260" alt="Round Cell Morph panel at strength 0.00"> | <img src="docs/images/cat3-strength-subtle.png" width="260" alt="Round Cell Morph panel at strength 0.55"> | <img src="docs/images/cat3-strength-strong.png" width="260" alt="Round Cell Morph panel at strength 1.00"> |
+
+All three JIEJING previews use the same window, Round Cell Morph recipe, density, Portrait mode, and Material polarity. Only **Image Strength** changes. Dark areas are material; white areas are openings.
 
 ## What it does
 
-- Generates 14 curated and parametric lattice recipes.
+- The starter recipe selector offers built-in parametric lattice recipes. Image Field can be used independently.
 - Validates a closed planar Rhino window boundary.
 - Adjusts density, lattice weight, and frame weight.
 - Adds optional borrowed-view openings using ellipse, circle, hexagon, octagon,
@@ -23,18 +27,18 @@ generation or a local machine-learning model.
 - Produces a black-and-white material preview.
 - Exports fabrication curves as 1:1 DXF, SVG, and PDF.
 
-## Fastest start
+## Install with an AI agent
 
-1. Download `JIEJING_Rhino8_v0.2.4.zip` from the latest GitHub Release.
-2. Copy `JIEJING.Components.gha` into Grasshopper's Components/Libraries folder.
-3. Restart Rhino 8 and open Grasshopper.
-4. Open `starter/JIEJING_Baby_Starter.gh`.
-5. Change the window sliders and select a lattice recipe.
-6. Optional image workflow: right-click **IMAGE FILE** → **Select one existing file**,
-   then choose a JPG or PNG.
-7. Check the material preview before switching Export to `True`.
+Copy this prompt into an AI agent that can access your computer:
 
-See [Installation](docs/INSTALL.md) for the complete setup.
+```text
+Install JIEJING for Rhino 8 and Grasshopper on this computer.
+Use the official release from https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/latest
+and follow docs/AGENT_INSTALL.md in that repository.
+Open JIEJING_Baby_Starter.gh and verify that the default window preview runs.
+```
+
+[Agent installation guide](docs/AGENT_INSTALL.md) · [Manual installation](docs/INSTALL.md) · [GitHub releases](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases)
 
 ## Components
 
@@ -83,8 +87,3 @@ The cat image in this repository is the common sample used throughout the docume
 Version `0.2.4` is an academic release candidate developed for *Scripting and
 Parametric Design*. It has been tested in Rhino 8 with the Baby Starter solving at
 zero errors and zero warnings before an optional image is selected.
-
-## Author
-
-Kaitong Guan
-
