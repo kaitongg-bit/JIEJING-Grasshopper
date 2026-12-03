@@ -13,28 +13,28 @@ ROOT = Path(__file__).resolve().parent
 TARGET = ROOT / "JIEJING_Component.ghx"
 
 RECIPE_CHOICES = [
-    ("圆转四瓣 / Round Cell Morph", "round_cell_morph"),
-    ("三角孔肖像 / Portrait Triangles", "portrait_triangles"),
-    ("六瓣共享节点 / Six Petals", "six_petals"),
-    ("鱼鳞层叠 / Fish Scale", "fish_scale_cascade"),
-    ("柳条曲格 / Willow Curves", "willow_curves"),
-    ("圆孔曲菱 / Tangent Round Cells", "tangent_round_cells"),
-    ("对称阶梯回纹 / Stepped Fret", "stepped_fret"),
-    ("莲瓣圆窗 / Lotus Roundel", "lotus_roundel"),
-    ("等高流线 / Contour View", "contour_view"),
-    ("交错长孔编织 / Herringbone", "herringbone_screen"),
-    ("八角套方 / Octagon Square", "octagon_square"),
-    ("五瓣梅花孔 / Plum Blossom", "plum_blossom_screen"),
-    ("三层海水波 / Nested Waves", "nested_waves"),
-    ("冰裂 / Ice Crack", "ice_crack"),
+    ("Round Cell Morph / 圆转四瓣", "round_cell_morph"),
+    ("Staggered Triangles / 交错三角形", "portrait_triangles"),
+    ("Six Petals / 六瓣共享节点", "six_petals"),
+    ("Fish Scale / 鱼鳞层叠", "fish_scale_cascade"),
+    ("Willow Curves / 柳条曲格", "willow_curves"),
+    ("Tangent Round Cells / 圆孔曲菱", "tangent_round_cells"),
+    ("Stepped Fret / 对称阶梯回纹", "stepped_fret"),
+    ("Lotus Roundel / 莲瓣圆窗", "lotus_roundel"),
+    (None, "contour_view"),  # Reserved ID for existing Grasshopper files.
+    ("Herringbone / 交错长孔编织", "herringbone_screen"),
+    ("Octagon Square / 八角套方", "octagon_square"),
+    ("Plum Blossom / 五瓣梅花孔", "plum_blossom_screen"),
+    ("Nested Waves / 三层海水波", "nested_waves"),
+    ("Ice Crack / 冰裂", "ice_crack"),
 ]
 SHAPE_CHOICES = [
-    ("椭圆 / Ellipse", "ellipse"), ("圆 / Circle", "circle"),
-    ("六角 / Hexagon", "hexagon"), ("八角 / Octagon", "octagon"),
-    ("切角矩形 / Clipped Rect", "clipped_rect"),
-    ("海棠 / Begonia", "begonia"), ("梅花 / Plum", "plum"),
-    ("如意 / Ruyi", "ruyi"), ("扇面 / Fan", "fan"),
-    ("葫芦 / Gourd", "gourd"),
+    ("Ellipse / 椭圆", "ellipse"), ("Circle / 圆", "circle"),
+    ("Hexagon / 六角", "hexagon"), ("Octagon / 八角", "octagon"),
+    ("Clipped Rect / 切角矩形", "clipped_rect"),
+    ("Begonia / 海棠", "begonia"), ("Plum / 梅花", "plum"),
+    ("Ruyi / 如意", "ruyi"), ("Fan / 扇面", "fan"),
+    ("Gourd / 葫芦", "gourd"),
 ]
 
 
@@ -62,16 +62,16 @@ SPECS = [
                      "image_path": "", "image_mode": "portrait", "density": 1.0,
                      "line_weight": 1.0, "frame_weight": 1.0,
                      "image_strength": 1.0, "polarity": "material"},
-        "choices": {"recipe": RECIPE_CHOICES,
-                    "field_override": [("不借景 / Pattern", "recipe"),
-                                       ("借景 / Borrowed View", "borrowed")],
+        "choices": {"recipe": [(label, key) for label, key in RECIPE_CHOICES if label is not None],
+                    "field_override": [("Pattern / 不借景", "recipe"),
+                                       ("Borrowed View / 借景", "borrowed")],
                     "borrowed_view_shape": SHAPE_CHOICES,
-                    "image_mode": [("轮廓 / Silhouette", "silhouette"),
-                                   ("肖像细节 / Portrait", "portrait"),
-                                   ("混合 / Hybrid", "hybrid")],
-                    "polarity": [("图像控制材料 / Material", "material"),
-                                 ("图像控制开口 / Opening", "opening")]},
-        "description": "One-component beginner workflow. Generates fabrication curves and exports a preview.",
+                    "image_mode": [("Silhouette / 轮廓", "silhouette"),
+                                   ("Portrait / 肖像细节", "portrait"),
+                                   ("Hybrid / 混合", "hybrid")],
+                    "polarity": [("Material / 图像控制材料", "material"),
+                                 ("Opening / 图像控制开口", "opening")]},
+        "description": "One-component beginner workflow. Generates fabrication curves and exports a preview. / 单组件入门流程，生成切割曲线和预览。",
     },
     {
         "id": "f32d3510-9b23-4c50-a6c7-97501e6cb701",
@@ -79,7 +79,7 @@ SPECS = [
         "icon": "window",
         "source": ROOT / "components" / "gh_window.py", "output": "Window",
         "signature": "Window: Rhino.Geometry.Curve", "required": {"Window"},
-        "description": "Validate a closed planar window boundary in millimetres.",
+        "description": "Validate a closed planar window boundary in millimetres. / 验证以毫米为单位的闭合平面窗框。",
     },
     {
         "id": "bb870c01-77ee-4979-b497-4bfde3cc486b",
@@ -90,8 +90,8 @@ SPECS = [
         "required": set(),
         "defaults": {"Recipe": 0, "Density": 1.0,
                      "LineWeight": 1.0, "FrameWeight": 1.0},
-        "choices": {"Recipe": [(label, index) for index, (label, _) in enumerate(RECIPE_CHOICES)]},
-        "description": "Choose a curated lattice recipe and fabrication proportions.",
+        "choices": {"Recipe": [(label, index) for index, (label, _) in enumerate(RECIPE_CHOICES) if label is not None]},
+        "description": "Choose a curated lattice recipe and fabrication proportions. / 选择窗格纹样，调整疏密和杆件比例。",
     },
     {
         "id": "57c17e75-77fa-46f9-a06e-c3a29c5a5eb8",
@@ -103,7 +103,7 @@ SPECS = [
         "defaults": {"Enabled": False, "Shape": 0, "XShift": 0.0,
                      "YShift": 0.0, "Amount": 1.0},
         "choices": {"Shape": [(label, index) for index, (label, _) in enumerate(SHAPE_CHOICES)]},
-        "description": "Add an optional classical borrowed-view opening or a custom closed guide.",
+        "description": "Add an optional classical borrowed-view opening or a custom closed guide. / 用内置形状或自定义闭合曲线添加借景开口。",
     },
     {
         "id": "217767aa-0215-4d19-b627-5a03d5f6ed3b",
@@ -114,12 +114,12 @@ SPECS = [
         "required": set(),
         "defaults": {"ImagePath": "", "Mode": 1, "Strength": 1.0,
                      "Polarity": 0},
-        "choices": {"Mode": [("轮廓 / Silhouette", 0),
-                              ("肖像细节 / Portrait", 1),
-                              ("混合 / Hybrid", 2)],
-                    "Polarity": [("图像控制材料 / Material", 0),
-                                 ("图像控制开口 / Opening", 1)]},
-        "description": "Optional non-AI image field for portraits, pets, silhouettes, and cartoons.",
+        "choices": {"Mode": [("Silhouette / 轮廓", 0),
+                              ("Portrait / 肖像细节", 1),
+                              ("Hybrid / 混合", 2)],
+                    "Polarity": [("Material / 图像控制材料", 0),
+                                 ("Opening / 图像控制开口", 1)]},
+        "description": "Optional non-AI image field for portraits, pets, silhouettes, and cartoons. / 用照片明暗或轮廓控制窗格孔洞。",
     },
     {
         "id": "85e46f83-57ef-45a9-8afe-64fbf3ca924c",
@@ -128,7 +128,7 @@ SPECS = [
         "source": ROOT / "components" / "gh_compose.py", "output": "Curves",
         "signature": "Window: Rhino.Geometry.Curve, Pattern: object, BorrowedView: object, ImageField: object",
         "required": {"Window", "Pattern"},
-        "description": "Compose window, pattern, borrowed view, and image field into closed fabrication curves.",
+        "description": "Compose window, pattern, borrowed view, and image field into closed fabrication curves. / 将窗框、纹样、借景和图像场合成为闭合切割曲线。",
     },
     {
         "id": "b7ab5ec8-cc98-47b1-9616-f04c5230c276",
@@ -137,7 +137,7 @@ SPECS = [
         "source": ROOT / "components" / "gh_preview.py", "output": "Material",
         "signature": "Curves: list[Rhino.Geometry.Curve]", "required": {"Curves"},
         "list_inputs": {"Curves"},
-        "description": "Create black material regions from closed cut contours for visual checking.",
+        "description": "Create black material regions from closed cut contours for visual checking. / 从闭合轮廓生成材料区域供检查。",
     },
     {
         "id": "d69da97d-46b0-4608-9a40-dfbd6b77ea80",
@@ -147,12 +147,52 @@ SPECS = [
         "signature": "Curves: list[Rhino.Geometry.Curve], Folder: str, Name: str, Trigger: bool",
         "required": {"Curves"},
         "list_inputs": {"Curves"},
-        "defaults": {"Folder": str(Path.home() / "Documents" / "JIEJING_exports"),
+        "defaults": {"Folder": "",
                      "Name": "jiejing_panel", "Trigger": False},
-        "description": "Export closed curves as 1:1 millimetre DXF, SVG, and PDF files.",
+        "description": "Export closed curves as 1:1 millimetre DXF, SVG, and PDF files. / 按 1:1 毫米比例导出 DXF、SVG 和 PDF。",
     },
 ]
 
+
+PORT_DESCRIPTIONS = {
+    "window": "Window boundary / 闭合窗框",
+    "recipe": "Lattice recipe / 纹样配方",
+    "field_override": "Pattern or borrowed-view mode / 普通纹样或借景模式",
+    "focus_x_shift": "Horizontal opening offset / 开口水平偏移",
+    "focus_y_shift": "Vertical opening offset / 开口垂直偏移",
+    "composition_amount": "Opening size / 开口大小",
+    "borrowed_view_shape": "Opening shape / 借景形状",
+    "borrowed_view_curve": "Custom closed opening guide / 自定义闭合开口曲线",
+    "image_path": "Optional JPG or PNG file path / 可选 JPG 或 PNG 文件路径",
+    "image_mode": "Image field mode / 图像模式",
+    "density": "Pattern density / 纹样密度",
+    "line_weight": "Lattice bar weight / 杆件宽度",
+    "frame_weight": "Frame weight / 边框宽度",
+    "image_strength": "Image influence from 0 to 1 / 图像强度（0 到 1）",
+    "polarity": "Image controls material or openings / 图像控制材料或开口",
+    "Enabled": "Enable the borrowed view / 启用借景",
+    "Shape": "Opening shape / 借景形状",
+    "Guide": "Custom closed opening guide / 自定义闭合开口曲线",
+    "XShift": "Horizontal opening offset / 开口水平偏移",
+    "YShift": "Vertical opening offset / 开口垂直偏移",
+    "Amount": "Opening size / 开口大小",
+    "Window": "Closed planar window boundary / 闭合平面窗框",
+    "BorrowedView": "Optional borrowed-view settings / 可选借景设置",
+    "ImageField": "Optional image field settings / 可选图像场设置",
+    "Pattern": "Lattice pattern settings / 纹样设置",
+    "ImagePath": "Optional JPG or PNG file path / 可选 JPG 或 PNG 文件路径",
+    "Mode": "Image field mode / 图像模式",
+    "Strength": "Image influence from 0 to 1 / 图像强度（0 到 1）",
+    "Curves": "Closed cutting contours / 闭合切割轮廓",
+    "Folder": "Output folder / 输出文件夹",
+    "Name": "Output file name / 输出文件名",
+    "Trigger": "Turn on to export / 开启以导出",
+    "Recipe": "Lattice recipe / 纹样配方",
+    "Density": "Pattern density / 纹样密度",
+    "LineWeight": "Lattice bar weight / 杆件宽度",
+    "FrameWeight": "Frame weight / 边框宽度",
+    "Polarity": "Image controls material or openings / 图像控制材料或开口"
+}
 
 document = Grasshopper.Kernel.GH_Document()
 for index, spec in enumerate(SPECS):
@@ -186,6 +226,7 @@ for index, spec in enumerate(SPECS):
     component.SetIconOverride(icon)
 
     for param in component.Params.Input:
+        param.Description = PORT_DESCRIPTIONS[str(param.Name)]
         param.Optional = str(param.Name) not in spec.get("required", set())
         if str(param.Name) in spec.get("list_inputs", set()):
             param.Access = Grasshopper.Kernel.GH_ParamAccess.list

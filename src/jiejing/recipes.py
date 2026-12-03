@@ -9,13 +9,13 @@ RECIPES = {
         "note": "A quiet focus morphs tangent round cells into four-lobed openings; borrowed view is optional."
     },
     "portrait_triangles": {
-        "label": "Portrait Triangle Halftone | 三角孔肖像半调",
+        "label": "Staggered Triangles | 交错三角形",
         "generator": "triangle_aperture_screen", "pitch": 28, "bar": 5, "frame": 38,
         "transform_mode": "alternate", "field_mode": "quiet",
         "attractor_x": .50, "attractor_y": .50, "field_strength": .80,
         "image_use": "semantic_reveal", "semantic_strength": 1.0,
         "semantic_polarity": "material", "semantic_mode": "portrait",
-        "note": "Fine triangular apertures preserve eyes, nose, mouth, and photographic tone."
+        "note": "Staggered triangular openings form a screen that can also respond to an image."
     },
     "six_petals": {
         "label": "Six Petals | 六瓣共享节点",

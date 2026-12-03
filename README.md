@@ -2,6 +2,8 @@
 
 **A beginner-friendly Grasshopper toolkit for designing fabrication-ready Chinese lattice windows.**
 
+English and Simplified Chinese are shown together in the Starter files, selectors, and plugin tooltips. [中文安装与入门](docs/INSTALL.md#中文安装与入门)
+
 JIEJING combines curated lattice recipes, parametric controls, borrowed-view openings,
 and optional image-driven fields. A user can begin with a window size and a photograph,
 then export 1:1 DXF, SVG, and PDF geometry for laser-cutting workflows—without AI image
@@ -86,6 +88,5 @@ If your browser downloads the file, open it in your video player.
 
 ## Project status
 
-Version `0.2.4` is an academic release candidate developed for *Scripting and
-Parametric Design*. It has been tested in Rhino 8 with the Baby Starter solving at
-zero errors and zero warnings before an optional image is selected.
+Version `0.2.7` includes English-first bilingual controls, instructions, choices,
+and tooltips for Rhino 8 and Grasshopper.

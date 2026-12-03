@@ -52,17 +52,17 @@ def run_jiejing(window, recipe, field_override, focus_x_shift, focus_y_shift,
         print("STEP 1 | Right-click Window and choose Set one Curve. | 请设置闭合窗框")
         return None
     if not window.IsClosed:
-        print("WINDOW ERROR | 窗框必须是闭合曲线。")
+        print("WINDOW ERROR | Use a closed boundary / 窗框必须是闭合曲线")
         return None
     box = window.GetBoundingBox(True)
     width, height = box.Max.X - box.Min.X, box.Max.Y - box.Min.Y
     if box.Max.Z - box.Min.Z > .01 or min(width, height) < 100:
-        print("WINDOW ERROR | 请使用世界XY平面内、宽高至少100 mm的窗框。")
+        print("WINDOW ERROR | Use World XY with width and height at least 100 mm / 请使用世界 XY 平面内宽高均至少 100 mm 的窗框")
         return None
 
     recipe_key = str(recipe or "round_cell_morph").strip()
     if recipe_key not in RECIPES:
-        print("RECIPE ERROR | 未找到配方：", recipe_key)
+        print("RECIPE ERROR | Recipe not found / 未找到配方:", recipe_key)
         return None
     field_override = str(field_override or "recipe").strip()
     if field_override not in ("recipe", "borrowed"):
@@ -88,7 +88,7 @@ def run_jiejing(window, recipe, field_override, focus_x_shift, focus_y_shift,
     image_text = str(image_value or "").strip()
     image = Path(image_text).expanduser() if image_text and image_text not in ("None", "<null>") else None
     if image is not None and not image.is_file():
-        print("IMAGE ERROR | 找不到图片：", image)
+        print("IMAGE ERROR | Image not found / 找不到图片:", image)
         return None
 
     domain = window.Domain
@@ -106,7 +106,7 @@ def run_jiejing(window, recipe, field_override, focus_x_shift, focus_y_shift,
     borrowed_file = None
     if field_override == "borrowed" and borrowed_view_curve is not None:
         if not borrowed_view_curve.IsClosed:
-            print("BORROWED VIEW ERROR | 借景轮廓必须闭合。")
+            print("BORROWED VIEW ERROR | Opening outline must be closed / 借景轮廓必须闭合")
             return None
         borrowed_domain = borrowed_view_curve.Domain
         borrowed_samples = [borrowed_view_curve.PointAt(
@@ -146,7 +146,7 @@ def run_jiejing(window, recipe, field_override, focus_x_shift, focus_y_shift,
             semantic_image=image, semantic_strength=image_strength,
             semantic_polarity=polarity, semantic_mode=image_mode)
     except Exception as error:
-        print("GEOMETRY ERROR |", error)
+        print("GEOMETRY ERROR / 几何生成失败 |", error)
         return None
 
     export_spec = report["export_spec"]
@@ -159,6 +159,6 @@ def run_jiejing(window, recipe, field_override, focus_x_shift, focus_y_shift,
     curves = _curves_from_mask(panel, export_spec, box.Min)
     image_note = " + {} image".format(image_mode) if image else ""
     view_note = " + borrowed view / 借景" if field_override == "borrowed" else ""
-    print("READY | {}{}{} | {} closed curves | BLACK=KEEP / WHITE=CUT | {}".format(
+    print("READY / 就绪 | {}{}{} | {} closed curves / 闭合曲线 | Black = keep, white = cut / 黑色保留，白色切除 | {}".format(
         recipe_data["label"], view_note, image_note, len(curves), out))
     return curves

@@ -11,19 +11,19 @@ from .recipes import RECIPES
 
 RUNTIME_CHOICES = {
     "pattern": {"Recipe": [
-        "圆转四瓣 / Round Cell Morph", "三角孔肖像 / Portrait Triangles",
-        "六瓣共享节点 / Six Petals", "鱼鳞层叠 / Fish Scale",
-        "柳条曲格 / Willow Curves", "圆孔曲菱 / Tangent Round Cells",
-        "对称阶梯回纹 / Stepped Fret", "莲瓣圆窗 / Lotus Roundel",
-        "等高流线 / Contour View", "交错长孔 / Herringbone",
-        "八角套方 / Octagon Square", "五瓣梅花孔 / Plum Blossom",
-        "三层海水波 / Nested Waves", "冰裂 / Ice Crack"]},
+        "Round Cell Morph / 圆转四瓣", "Staggered Triangles / 交错三角形",
+        "Six Petals / 六瓣共享节点", "Fish Scale / 鱼鳞层叠",
+        "Willow Curves / 柳条曲格", "Tangent Round Cells / 圆孔曲菱",
+        "Stepped Fret / 对称阶梯回纹", "Lotus Roundel / 莲瓣圆窗",
+        None, "Herringbone / 交错长孔",
+        "Octagon Square / 八角套方", "Plum Blossom / 五瓣梅花孔",
+        "Nested Waves / 三层海水波", "Ice Crack / 冰裂"]},
     "borrowed": {"Shape": [
-        "椭圆 / Ellipse", "圆 / Circle", "六角 / Hexagon", "八角 / Octagon",
-        "切角矩形 / Clipped Rect", "海棠 / Begonia", "梅花 / Plum",
-        "如意 / Ruyi", "扇面 / Fan", "葫芦 / Gourd"]},
-    "image": {"Mode": ["轮廓 / Silhouette", "肖像细节 / Portrait", "混合 / Hybrid"],
-              "Polarity": ["图像控制材料 / Material", "图像控制开口 / Opening"]},
+        "Ellipse / 椭圆", "Circle / 圆", "Hexagon / 六角", "Octagon / 八角",
+        "Clipped Rect / 切角矩形", "Begonia / 海棠", "Plum / 梅花",
+        "Ruyi / 如意", "Fan / 扇面", "Gourd / 葫芦"]},
+    "image": {"Mode": ["Silhouette / 轮廓", "Portrait / 肖像细节", "Hybrid / 混合"],
+              "Polarity": ["Material / 图像控制材料", "Opening / 图像控制开口"]},
 }
 
 
@@ -49,7 +49,8 @@ def configure_component_ui(script_instance, kind):
                 continue
             if not bool(param.HasNamedValues):
                 for index, label in enumerate(labels):
-                    param.AddNamedValue(label, index)
+                    if label is not None:
+                        param.AddNamedValue(label, index)
                 configured = True
     return configured
 
@@ -108,9 +109,9 @@ def validate_window(window):
     width = box.Max.X - box.Min.X
     height = box.Max.Y - box.Min.Y
     if box.Max.Z - box.Min.Z > .01 or min(width, height) < 100:
-        print("WINDOW ERROR | World XY, minimum dimension 100 mm")
+        print("WINDOW ERROR | Use World XY with minimum dimension 100 mm / 请使用世界 XY 平面，最短边至少 100 mm")
         return None
-    print("WINDOW READY | {:.1f} x {:.1f} mm".format(width, height))
+    print("WINDOW READY / 窗框就绪 | {:.1f} x {:.1f} mm".format(width, height))
     return window
 
 
@@ -122,13 +123,13 @@ def make_pattern(recipe, density, line_weight, frame_weight):
     else:
         key = str(recipe or "round_cell_morph").strip()
     if key not in RECIPES:
-        print("PATTERN ERROR | Unknown recipe: {}".format(key))
+        print("PATTERN ERROR | Unknown recipe / 找不到纹样: {}".format(key))
         return None
     config = PatternConfig(
         key, _number(density, 1.0, .65, 1.45),
         _number(line_weight, 1.0, .65, 1.65),
         _number(frame_weight, 1.0, .65, 1.65))
-    print("PATTERN READY | {}".format(RECIPES[key]["label"]))
+    print("PATTERN READY / 纹样就绪 | {}".format(RECIPES[key]["label"]))
     return config
 
 
@@ -150,8 +151,8 @@ def make_borrowed_view(enabled, shape, guide_curve, x_shift, y_shift, amount):
         _number(x_shift, 0.0, -.35, .35),
         _number(y_shift, 0.0, -.35, .35),
         _number(amount, 1.0, 0.0, 1.5))
-    state = "ON" if enabled else "OFF"
-    print("BORROWED VIEW {} | {}".format(state, "custom" if guide_curve else shape))
+    state = "ON / 开启" if enabled else "OFF / 关闭"
+    print("BORROWED VIEW / 借景 {} | {}".format(state, "custom / 自定义" if guide_curve else shape))
     return config
 
 
@@ -159,7 +160,7 @@ def make_image_field(image_path, mode, strength, polarity):
     image_text = str(image_path or "").strip()
     image = Path(image_text).expanduser() if image_text else None
     if image is not None and not image.is_file():
-        print("IMAGE ERROR | File not found: {}".format(image))
+        print("IMAGE ERROR | File not found / 找不到图片: {}".format(image))
         return None
     if isinstance(mode, (int, float)):
         modes = ("silhouette", "portrait", "hybrid")
@@ -178,7 +179,7 @@ def make_image_field(image_path, mode, strength, polarity):
     config = ImageFieldConfig(
         str(image) if image else "", mode,
         _number(strength, 1.0, 0.0, 1.0), polarity)
-    print("IMAGE FIELD | {}".format(image.name if image else "disabled"))
+    print("IMAGE FIELD / 图像场 | {}".format(image.name if image else "disabled / 未启用"))
     return config
 
 
@@ -190,7 +191,7 @@ def compose(window, pattern, borrowed_view, image):
     if window is None:
         return None
     if not isinstance(pattern, PatternConfig):
-        print("COMPOSE ERROR | Connect JIEJING Pattern")
+        print("COMPOSE ERROR | Connect JIEJING Pattern / 请连接窗格纹样组件")
         return None
     if not isinstance(borrowed_view, BorrowedViewConfig):
         borrowed_view = make_borrowed_view(False, "ellipse", None, 0, 0, 1)
@@ -208,12 +209,12 @@ def compose(window, pattern, borrowed_view, image):
 def preview_regions(curves):
     curves = [_unwrap(curve) for curve in (curves or []) if curve is not None]
     if not curves:
-        print("PREVIEW | Connect Compose curves")
+        print("PREVIEW | Connect Compose curves / 请连接组合组件的曲线")
         return None
     tolerance = Rhino.RhinoDoc.ActiveDoc.ModelAbsoluteTolerance if Rhino.RhinoDoc.ActiveDoc else .01
     regions = Rhino.Geometry.Brep.CreatePlanarBreps(curves, tolerance)
     result = list(regions) if regions else []
-    print("PREVIEW READY | {} planar regions | BLACK=KEEP".format(len(result)))
+    print("PREVIEW READY / 预览就绪 | {} planar regions / 平面区域 | Black = retained material / 黑色为保留材料".format(len(result)))
     return result
 
 
@@ -228,11 +229,11 @@ def _curve_points(curve):
 
 def export_curves(curves, folder, name, trigger):
     if not bool(trigger):
-        print("EXPORT | Set Trigger=True when the design is ready")
+        print("EXPORT | Set Trigger=True when the design is ready / 检查预览后，将导出开关设为 True")
         return None
     curves = [_unwrap(curve) for curve in (curves or []) if curve is not None]
     if not curves:
-        print("EXPORT ERROR | No curves")
+        print("EXPORT ERROR | No curves / 没有可导出的曲线")
         return None
     output = Path(str(folder or (Path.home() / "Documents" / "JIEJING_exports"))).expanduser()
     output.mkdir(parents=True, exist_ok=True)
@@ -282,5 +283,5 @@ def export_curves(curves, folder, name, trigger):
     manifest.write_text(json.dumps({"dxf": str(dxf_path), "svg": str(svg_path),
                                     "pdf": str(pdf_path), "curve_count": len(curves)},
                                    indent=2), encoding="utf-8")
-    print("EXPORT READY | DXF + SVG + PDF | {}".format(output))
+    print("EXPORT READY / 导出完成 | DXF + SVG + PDF | {}".format(output))
     return str(output)
