@@ -72,13 +72,11 @@ The cat image in this repository is the common sample used throughout the docume
 
 ## Demonstration video
 
-**[Open the 77-second demonstration (MP4)](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/download/v0.2.4/JIEJING_Demo_90s.mp4)**
+**[Open the 60-second final showcase (MP4)](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/download/v0.2.7/JIEJING_Showcase_60s.mp4)**
 
-[![JIEJING demonstration cover. Click to open the MP4.](docs/video/JIEJING_Demo_Cover.png)](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/download/v0.2.4/JIEJING_Demo_90s.mp4)
+[![JIEJING final showcase cover. Click to open the MP4.](docs/video/JIEJING_Showcase_Cover.jpg)](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/download/v0.2.7/JIEJING_Showcase_60s.mp4)
 
-If your browser downloads the file, open it in your video player.
-- [English subtitle file](docs/video/JIEJING_Demo_90s.srt)
-- [Shot list and narration](docs/VIDEO_SCRIPT_90S.md)
+Recorded narration and English captions. [Download the English subtitle file](https://github.com/kaitongg-bit/JIEJING-Grasshopper/releases/download/v0.2.7/JIEJING_Showcase_60s.en.srt).
 
 ## Requirements
 
